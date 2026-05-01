@@ -57,6 +57,7 @@ code: |
   users[0].name.first
   users[0].phone_number
   users[0].id_or_ssn
+  users[0].address.zip
   recert_reminder
 
   set_progress(100)
@@ -113,7 +114,7 @@ subquestion: |
   To use this program you will need:
 
   * A Finding letter from IDES, and
-  * Your Claimant ID (printed on the letter) or the last 4 digits of your Social Security Number.
+  * Your Claimant ID (printed on the letter) or the last four digits of your Social Security Number.
   
   Set aside 5 to 10 minutes to finish this program. You can log in and save your work to continue later. 
  
@@ -134,11 +135,11 @@ question: |
 subquestion: |
   If you are denied unemployment benefits, you have 3 opportunities to appeal:
 
-  1. File an appeal (a Request for Reconsideration) to have your claim reviewed by an IDES referee. **This program makes a Request for Reconsideration.**
+  1. File an appeal (a Request for Reconsideration) to have your claim reviewed by an IDES referee. **This Easy Form makes a Request for Reconsideration.**
   
   2. After your hearing, if you don't agree with the referee's decision, file an appeal with the Board of Review. Use a different [**Easy Form to appeal to the Board of Review**](https://www.illinoislegalaid.org/node/30846).
   
-  3. Finally, if you don't agree with the Board of Review's decision, file an administrative review action in Circuit Court. To learn more, read ILAO's article, [How to file an adminstrative review action for unemployment insurance](https://www.illinoislegalaid.org/node/32476). 
+  3. Finally, if you don't agree with the Board of Review's decision, file an Administrative Review Action (ARA) in Circuit Court. The ARA must be filed **within 35 days** of the Board of Review's decision. To learn more, read ILAO's article, [How to file an adminstrative review action for unemployment insurance](https://www.illinoislegalaid.org/node/32476).
 
   **Note:** IDES offers free legal services, including representation in some cases, to people who are appealing an unemployment benefits decision. Visit the [IDES Legal Services Program](https://ides.illinois.gov/resources/legal-services-program/legal-services.html) to see if you qualify.
 ---
@@ -188,11 +189,31 @@ subquestion: |
   Click **Back** if you want to change the date of the claims adjudicator's decision. Or you can click **Next** to make your request even though it is late.
 continue button field: late_request
 ---
-template: request_example_help	
+template: request_example_help_old
 subject: |
   **Can I see an example?**	
 content: |
-  For example, you could say: "The decision letter I received says I was fired for misconduct. However, my employer refused to give me proper safety equipment. My job involves working with hazardous materials. When I told my boss I would not handle the waste without safety equipment, I was fired." 
+  For example, you could say: "The decision letter I received says I was fired for misconduct. However, my employer refused to give me proper safety equipment. My job involves working with hazardous materials. When I told my boss I would not handle the waste without safety equipment, I was fired."
+---
+template: request_example_help	
+subject: |
+  **Can I see some examples?**	
+content: |
+  Here are some examples:
+  
+  * "The Finding letter I received says I was fired for misconduct. However, my employer refused to give me proper safety equipment. My job involves working with hazardous materials. When I told my boss I would not handle the waste without safety equipment, I was fired."
+
+  * "The Finding letter I received says that I was fired for misconduct because I could not keep up with the volume of work. It was not intentional. I fell behind because I did not have adequate training."
+
+  * "The Finding letter I received says that I was fired for misconduct. My employer said that I was a no-call-no-show, but I have text messages that show that I informed my employer that I was sick."
+
+  * "The Finding letter I received says I was fired for misconduct. I told my supervisor that I will be coming to work an hour late for the next two months so I could take my mother to physical therapy as she is recovering from surgery. My supervisor agreed to this in writing. However, the boss of my supervisor fired me for frequent tardiness despite this agreement."
+
+  * "The Finding letter I received says that I quit my job. I stopped going to work because I have a medical condition, and I was on approved FMLA leave."
+
+  * "The Finding letter I received says that I quit my job. I was working full-time when I started the job, but my employer took away a lot of my shifts and gave them to another employee after I complained to HR about discrimination."
+
+  * "The Finding letter I received says that I quit my job. My coworkers mocked me for my sexual orientation. I made complaints to HR, but nothing was done. The situation caused a great deal of mental stress. I began missing work and eventually I had to leave for my own mental health. I did not voluntarily quit. I was forced out due to the constant harassment."
 ---
 ### currently unused ###
 template: ides_legal_services_help	
@@ -208,6 +229,7 @@ subquestion: |
   Explain why you think the claims adjudicator’s decision was wrong. You and your employer might not agree about what happened, so it’s important to clearly tell your side of the story. What you include will depend on whether you quit your job or were fired or laid off.
 
   * **If you quit**: You must show that you had a good reason for leaving your job. Explain what problems led you to quit and what you did to try to fix them before you left. To learn more, see ILAO’s article about [**getting unemployment benefits if you quit your job**](https://www.illinoislegalaid.org/node/32111).
+  
   * **If you were fired**: Your employer must show that you were fired for misconduct. If you did not do what your employer said you did, explain that. Or explain why what you did was not misconduct. To learn more, see ILAO’s article about [**getting unemployment benefits if you were fired**](https://www.illinoislegalaid.org/node/32491).
   
   ${ collapse_template(request_example_help) }  
@@ -277,11 +299,11 @@ id: user last 4 ssn
 question: |
   Claimant ID
 subquestion: |
-  Enter your Claimant ID or the last 4 digits of your Social Security Number. This is used by IDES to identify your UI benefits claim.
+  Enter your Claimant ID or the last four digits of your Social Security Number. This is used by IDES to identify your UI benefits claim.
 
   ${ collapse_template(locating_claimant_id_example) }  
 fields:
-  - Claimant ID or last 4 digits of SSN: users[0].id_or_ssn
+  - Claimant ID or last four digits of SSN: users[0].id_or_ssn
     datatype: number
     minlength: 4
     maxlength: 15
@@ -293,6 +315,19 @@ content: |
   The Claimant ID can be found in the upper-right of the UI Finding letter, as well as other letters and emails received from IDES.
   
   [FILE ui.findling.letter.snip.png, 100%, Locating a Claimant ID on IDES letter]
+---
+id: zip code for reporting
+question: |
+  What is your ZIP code?
+subquestion: |
+  To help us track where this Easy Form is being used, enter your ZIP code. Other details about your
+
+  This is optional.
+fields:
+  - ZIP code: users[0].address.zip
+    maxlength: 10
+    required: False
+
 ---
 id: request date
 question: |

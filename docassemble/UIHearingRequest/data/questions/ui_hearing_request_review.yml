@@ -49,6 +49,14 @@ review:
     button: |
       **Claimant ID:**
       ${ int(users[0].id_or_ssn) }
+  - Edit: users[0].address.zip
+    button: |
+      **Your ZIP code:**
+      % if users[0].address.zip == "":
+      None entered
+      % else:
+      ${ users[0].address.zip }
+      % endif
 ---
 #################### SECTION REVIEW - UNEMPLOYMENT BENEFITS DECISION #########################
 id: Unemployment benefits decision review screen
@@ -102,4 +110,12 @@ review:
     button: |
       **Claimant ID:**
       ${ int(users[0].id_or_ssn) }
+  - Edit: users[0].address.zip
+    button: |
+      **Your ZIP code:**
+      % if users[0].address.zip == "":
+      None entered
+      % else:
+      ${ users[0].address.zip }
+      % endif
 ---
